@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BusinessComfort ERP</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#081422;color:#fff;font-family:Arial,sans-serif;line-height:1.6}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid #203548;flex-wrap:wrap;gap:15px}
+.logo{font-size:26px;font-weight:900}
+.green{color:#32d6ac}
+nav a{color:#c8d6e4;text-decoration:none;margin-left:20px}
+.hero{padding:100px 7%;background:radial-gradient(ellipse at right,#123f43,#081422 65%)}
+.hero h1{font-size:clamp(38px,6vw,80px);line-height:1.12;max-width:900px;margin:20px 0}
+.hero p{color:#b3c6d8;font-size:20px;max-width:700px}
+.btn{display:inline-block;background:#32d6ac;color:#081422;text-decoration:none;font-weight:bold;padding:16px 28px;border-radius:10px;margin:8px 8px 8px 0}
+.outline{background:transparent;color:#32d6ac;border:1px solid #32d6ac}
+section{padding:65px 7%}
+h2{font-size:36px;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#112438;border:1px solid #263e50;padding:25px;border-radius:16px}
+.card h3{font-size:23px;margin-top:0}
+.card p{color:#a9bfd1}
+.price{font-size:28px;font-weight:bold;color:#32d6ac}
+.featured{border:2px solid #32d6ac}
+small{color:#a9bfd1}
+.contact{text-align:center;background:#102438}
+footer{padding:30px 7%;color:#92a8bc;border-top:1px solid #263e50}
+@media(max-width:600px){
+.hero{padding:65px 6%}
+nav a{margin-left:0;margin-right:12px}
+section{padding:40px 6%}
+}
+</style>
+<style id="bc-premium">
+:root{--accent:#32d6ac}
+body{overflow-x:hidden}
+nav{position:sticky;top:0;z-index:20;background:#081422f5;backdrop-filter:blur(18px)}
+.card{transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 12px 35px #0005}
+.btn{transition:transform .2s,opacity .2s}
+.btn:hover{transform:translateY(-3px);opacity:.9}
+.hero h1{animation:bcFade .8s ease}
+@keyframes bcFade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+.bc-field{display:block;width:100%;padding:14px;margin:8px 0 18px;border:1px solid #365166;border-radius:9px;background:#081422;color:white;font:inherit}
+.bc-form{max-width:720px;margin:auto}
+.bc-form button{border:0;cursor:pointer;font-size:16px}
+.bc-lang{background:#142d43;color:white;border:1px solid #32d6ac;padding:9px 14px;border-radius:8px;cursor:pointer}
+.bc-float{position:fixed;bottom:22px;right:22px;z-index:100;background:#32d6ac;color:#081422;padding:14px 22px;border-radius:40px;text-decoration:none;font-weight:bold;box-shadow:0 8px 30px #0006}
+.bc-calc{max-width:720px;margin:auto}
+.bc-total{font-size:clamp(28px,5vw,48px);font-weight:900;color:#32d6ac}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<style id="bc-ultra">
+
+:root{
+ --bg:#060e1b;
+ --panel:#101e30;
+ --accent:#32d6ac;
+ --muted:#9db2c8;
+ --line:#233b50;
+}
+
+body{
+ background:var(--bg);
+ font-family:Inter,"Segoe UI",Arial,sans-serif;
+}
+
+nav{
+ background:#060e1bee;
+ padding:18px 6%;
+ border-bottom:1px solid #ffffff12;
+}
+
+.logo{
+ letter-spacing:-1.4px;
+ font-size:28px;
+}
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ padding:95px 6% 65px;
+ background:
+ radial-gradient(ellipse at 80% 20%,#174d4d80,transparent 50%),
+ radial-gradient(ellipse at 10% 70%,#183f6a55,transparent 55%),
+ #060e1b;
+}
+
+.hero h1{
+ letter-spacing:-3px;
+ font-weight:850;
+ max-width:950px;
+}
+
+.hero .green{
+ background:linear-gradient(100deg,#32d6ac,#9efbe0);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.btn{
+ border-radius:12px;
+ padding:16px 26px;
+ box-shadow:0 8px 30px #32d6ac16;
+}
+
+section{
+ padding:85px 6%;
+}
+
+section h2{
+ font-size:clamp(28px,4vw,46px);
+ letter-spacing:-1.5px;
+}
+
+.grid{
+ gap:22px;
+}
+
+.card{
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(145deg,#14263a,#0c192a);
+ border:1px solid #ffffff13;
+ border-radius:22px;
+ padding:28px;
+}
+
+.card:hover{
+ border-color:#32d6ac88;
+ box-shadow:0 15px 50px #0006;
+}
+
+.featured{
+ border:2px solid #32d6ac;
+ box-shadow:0 0 40px #32d6ac12;
+}
+
+.bc-showcase{
+ max-width:1150px;
+ margin:60px auto 0;
+ perspective:1600px;
+}
+
+.bc-window{
+ background:#0d1b2d;
+ border:1px solid #38586b;
+ border-radius:20px;
+ box-shadow:0 30px 100px #0009,0 0 65px #32d6ac12;
+ overflow:hidden;
+ transform:rotateX(3deg);
+ transition:transform .4s;
+}
+
+.bc-window:hover{
+ transform:rotateX(0);
+}
+
+.bc-window-top{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ padding:16px 20px;
+ background:#16283d;
+ border-bottom:1px solid #ffffff10;
+}
+
+.bc-dot{
+ width:11px;
+ height:11px;
+ border-radius:50%;
+ background:#32d6ac;
+}
+
+.bc-dot:nth-child(1){background:#ff6577}
+.bc-dot:nth-child(2){background:#ffcf65}
+
+.bc-window-title{
+ color:#b6c7d7;
+ margin-left:12px;
+ font-size:13px;
+}
+
+.bc-window-body{
+ display:grid;
+ grid-template-columns:175px 1fr;
+ min-height:420px;
+}
+
+.bc-sidebar{
+ background:#0a1625;
+ padding:20px 12px;
+ border-right:1px solid #ffffff10;
+}
+
+.bc-sidebar div{
+ padding:11px;
+ margin:5px 0;
+ border-radius:8px;
+ font-size:13px;
+ color:#a9bfd1;
+}
+
+.bc-sidebar div:first-child{
+ background:#32d6ac22;
+ color:#32d6ac;
+}
+
+.bc-dashboard{
+ padding:25px;
+}
+
+.bc-metrics{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+
+.bc-metric{
+ background:#172b40;
+ padding:18px;
+ border:1px solid #ffffff10;
+ border-radius:12px;
+}
+
+.bc-metric span{
+ color:#a9bfd1;
+ font-size:12px;
+}
+
+.bc-metric strong{
+ display:block;
+ color:#32d6ac;
+ font-size:clamp(16px,2vw,26px);
+ margin-top:8px;
+}
+
+.bc-chart{
+ background:#112236;
+ padding:20px;
+ margin-top:18px;
+ border-radius:14px;
+}
+
+.bc-chart svg{
+ display:block;
+ width:100%;
+ height:150px;
+}
+
+.bc-feature-icon{
+ width:50px;
+ height:50px;
+ display:grid;
+ place-items:center;
+ background:#32d6ac15;
+ border:1px solid #32d6ac30;
+ border-radius:14px;
+ color:#32d6ac;
+ font-size:23px;
+ margin-bottom:18px;
+}
+
+.bc-stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:20px;
+ text-align:center;
+ padding:40px 6%;
+ border-top:1px solid #ffffff10;
+ border-bottom:1px solid #ffffff10;
+ background:#0b1929;
+}
+
+.bc-stats strong{
+ display:block;
+ color:#32d6ac;
+ font-size:36px;
+}
+
+.bc-stats span{
+ color:#9db2c8;
+ font-size:14px;
+}
+
+.bc-faq{
+ max-width:900px;
+ margin:auto;
+}
+
+.bc-faq details{
+ background:#112236;
+ border:1px solid #ffffff12;
+ padding:20px;
+ margin-bottom:12px;
+ border-radius:14px;
+}
+
+.bc-faq summary{
+ cursor:pointer;
+ font-weight:600;
+}
+
+.bc-faq p{
+ color:#a9bfd1;
+}
+
+.bc-reveal{
+ opacity:0;
+ transform:translateY(22px);
+ transition:opacity .65s,transform .65s;
+}
+
+.bc-reveal.visible{
+ opacity:1;
+ transform:none;
+}
+
+@media(max-width:760px){
+ .hero{padding:65px 5% 40px}
+ .hero h1{letter-spacing:-1.5px}
+ .bc-window-body{grid-template-columns:1fr}
+ .bc-sidebar{display:none}
+ .bc-metrics{grid-template-columns:repeat(2,1fr)}
+ .bc-dashboard{padding:12px}
+ .bc-metric{padding:12px}
+ .bc-stats{grid-template-columns:repeat(2,1fr)}
+ .bc-window{transform:none}
+ section{padding:50px 5%}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .bc-reveal{opacity:1;transform:none}
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">Business<span class="green">Comfort</span></div>
+<div>
+<a href="#features">Imkoniyatlar</a>
+<a href="#prices">Tariflar</a>
+<a href="#contact">Aloqa</a>
+</div>
+</nav>
+
+<header class="hero">
+<span class="green">BUSINESS AUTOMATION | ERP SOLUTIONS</span>
+<h1>Biznesingiz nazorati — <span class="green">bir dasturda.</span></h1>
+<p>Savdo, ombor, moliya, ishlab chiqarish va xodimlarni yagona tizim orqali boshqaring.</p>
+<div class="price">1 500 000 so‘mdan</div>
+<a class="btn" href="https://t.me/ashurbek_xolmamatov">Bepul demo olish</a>
+<a class="btn outline" href="#prices">Tariflarni ko‘rish</a>
+<div class="bc-showcase">
+ <div class="bc-window">
+  <div class="bc-window-top">
+   <i class="bc-dot"></i>
+   <i class="bc-dot"></i>
+   <i class="bc-dot"></i>
+   <span class="bc-window-title">
+    BusinessComfort ERP | Dashboard
+   </span>
+  </div>
+  <div class="bc-window-body">
+   <aside class="bc-sidebar">
+    <div>Bosh sahifa</div>
+    <div>Savdo</div>
+    <div>Ombor</div>
+    <div>Mahsulotlar</div>
+    <div>Moliya</div>
+    <div>Xodimlar</div>
+    <div>Hisobotlar</div>
+    <div>AI yordamchi</div>
+   </aside>
+   <div class="bc-dashboard">
+    <h3>Biznes ko'rsatkichlari</h3>
+    <div class="bc-metrics">
+     <div class="bc-metric">
+      <span>Savdo aylanmasi</span>
+      <strong>24 433 845</strong>
+     </div>
+     <div class="bc-metric">
+      <span>Yalpi foyda</span>
+      <strong>4 886 495</strong>
+     </div>
+     <div class="bc-metric">
+      <span>Xarajatlar</span>
+      <strong>1 250 000</strong>
+     </div>
+     <div class="bc-metric">
+      <span>Mahsulotlar</span>
+      <strong>501</strong>
+     </div>
+     <div class="bc-metric">
+      <span>Savdolar</span>
+      <strong>300</strong>
+     </div>
+     <div class="bc-metric">
+      <span>Mijozlar</span>
+      <strong>101</strong>
+     </div>
+    </div>
+    <div class="bc-chart">
+     <small>Savdo dinamikasi - grafik namunasi</small>
+     <svg viewBox="0 0 600 160" preserveAspectRatio="none">
+      <defs>
+       <linearGradient id="bcGradient" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#32d6ac" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#32d6ac" stop-opacity="0"/>
+       </linearGradient>
+      </defs>
+      <g stroke="#29445b" stroke-dasharray="5 5">
+       <path d="M0 30 H600 M0 65 H600 M0 100 H600 M0 135 H600"/>
+      </g>
+      <path d="M0 135 L60 110 L120 125 L180 80 L240 90 L300 55 L360 70 L420 35 L480 50 L540 20 L600 5 V160 H0Z" fill="url(#bcGradient)"/>
+      <path d="M0 135 L60 110 L120 125 L180 80 L240 90 L300 55 L360 70 L420 35 L480 50 L540 20 L600 5" fill="none" stroke="#32d6ac" stroke-width="3"/>
+     </svg>
+    </div>
+    <small>Sun'iy demo ma'lumotlari. Interfeys maketi.</small>
+   </div>
+  </div>
+ </div>
+</div>
+</header>
+<div class="bc-stats">
+ <div><strong>5</strong><span>Tijoriy tarif</span></div>
+ <div><strong>100K</strong><span>Mahsulot yuklama sinovi</span></div>
+ <div><strong>1M</strong><span>Tranzaksiya yozuvi sinovi</span></div>
+ <div><strong>2</strong><span>ERP interfeys tili</span></div>
+</div>
+
+<section id="features">
+<h2>Biznesingiz uchun imkoniyatlar</h2>
+<div class="grid">
+<div class="card"><h3>Savdo va POS</h3><p>Savdo operatsiyalari, shtrix-kod, chegirma va qaytarish.</p></div>
+<div class="card"><h3>Ombor</h3><p>Kirim, qoldiq, inventarizatsiya va mahsulot tannarxi.</p></div>
+<div class="card"><h3>Moliya</h3><p>Daromad, xarajat, foyda va qarzdorlik nazorati.</p></div>
+<div class="card"><h3>Buxgalteriya</h3><p>Debet-kredit, balans va ichki hisob-kitoblar.</p></div>
+<div class="card"><h3>Ishlab chiqarish</h3><p>Xomashyo, retseptura va ishlab chiqarish tannarxi.</p></div>
+<div class="card"><h3>Xodimlar</h3><p>Davomat, ish haqi, avans va bonuslar.</p></div>
+<div class="card"><h3>AI yordamchi</h3><p>Hisob-kitob va ma’lumotlarni tahlil qilish.</p></div>
+<div class="card"><h3>Ma’lumotlar himoyasi</h3><p>Foydalanuvchi rollari, audit va shifrlangan zaxira.</p></div>
+</div>
+</section>
+
+<section id="prices">
+<h2>O‘zingizga mos tarifni tanlang</h2>
+<div class="grid">
+
+<div class="card">
+<h3>START</h3>
+<div class="price">1 500 000</div><small>so‘m</small>
+<p>Savdo va asosiy ombor boshqaruvi.</p>
+<a class="btn" href="https://t.me/ashurbek_xolmamatov?text=START%20tarifi%20kerak">Buyurtma</a>
+</div>
+
+<div class="card">
+<h3>STANDARD</h3>
+<div class="price">3 000 000</div><small>so‘m</small>
+<p>Savdo, moliya va qarzdorlik nazorati.</p>
+<a class="btn" href="https://t.me/ashurbek_xolmamatov?text=STANDARD%20tarifi%20kerak">Buyurtma</a>
+</div>
+
+<div class="card featured">
+<h3>PRO</h3>
+<div class="price">5 000 000</div><small>so‘m</small>
+<p>Buxgalteriya, HR va kengaytirilgan hisobotlar.</p>
+<a class="btn" href="https://t.me/ashurbek_xolmamatov?text=PRO%20tarifi%20kerak">Buyurtma</a>
+</div>
+
+<div class="card">
+<h3>BUSINESS</h3>
+<div class="price">7 000 000</div><small>so‘m</small>
+<p>Ishlab chiqarish va kengaytirilgan ombor boshqaruvi.</p>
+<a class="btn" href="https://t.me/ashurbek_xolmamatov?text=BUSINESS%20tarifi%20kerak">Buyurtma</a>
+</div>
+
+<div class="card">
+<h3>ENTERPRISE</h3>
+<div class="price">10 000 000</div><small>so‘m</small>
+<p>Markaziy hisobot va filiallar narxlarini boshqarish.</p>
+<a class="btn" href="https://t.me/ashurbek_xolmamatov?text=ENTERPRISE%20tarifi%20kerak">Buyurtma</a>
+</div>
+
+</div>
+<p><small>Funksiyalar tarifga bog‘liq. Litsenziya muddati va texnik xizmat shartlari kelishuv asosida belgilanadi.</small></p>
+</section>
+
+<section>
+<h2>Kimlar uchun?</h2>
+<div class="grid">
+<div class="card"><h3>Supermarketlar</h3></div>
+<div class="card"><h3>Chakana do‘konlar</h3></div>
+<div class="card"><h3>Ulgurji savdo</h3></div>
+<div class="card"><h3>Ishlab chiqarish korxonalari</h3></div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Biznesingizni avtomatlashtirishni boshlang</h2>
+<p>Bepul demo taqdimot uchun biz bilan bog‘laning.</p>
+<a class="btn" href="tel:+998932084997">+998 93 208 49 97</a>
+<a class="btn outline" href="https://t.me/ashurbek_xolmamatov">Telegram orqali yozish</a>
+</section>
+
+<section id="calculator">
+<h2 data-ru="Калькулятор стоимости">Narx kalkulyatori</h2>
+<div class="card bc-calc">
+<label data-ru="Выберите тариф">Tarifni tanlang</label>
+<select id="bc-plan" class="bc-field">
+<option value="1500000">START</option>
+<option value="3000000">STANDARD</option>
+<option value="5000000">PRO</option>
+<option value="7000000">BUSINESS</option>
+<option value="10000000">ENTERPRISE</option>
+</select>
+<label data-ru="Количество компьютеров (у каждого своя база)">Kompyuterlar soni (har birida alohida baza)</label>
+<input id="bc-qty" class="bc-field" type="number" min="1" max="100" value="1">
+<p><small data-ru="Важно: одна лицензия действует на одном компьютере. У каждого компьютера своя отдельная база: товары, остатки и продажи между кассами автоматически не объединяются. Если нужны несколько касс с общей базой, напишите нам до покупки.">Muhim: bitta litsenziya bitta kompyuterda ishlaydi. Har kompyuterning bazasi alohida: mahsulot, qoldiq va savdo kassalar o‘rtasida avtomatik birlashmaydi. Bitta umumiy bazada bir nechta kassa kerak bo‘lsa, sotib olishdan oldin bizga yozing.</small></p>
+<div data-ru="Предварительная стоимость">Taxminiy umumiy narx</div>
+<div id="bc-total" class="bc-total">1 500 000 UZS</div>
+<p><small data-ru="Установка и обслуживание согласовываются отдельно.">O‘rnatish va xizmat shartlari alohida kelishiladi.</small></p>
+</div>
+</section>
+
+<section id="demo">
+<h2 data-ru="Заказать бесплатную демонстрацию">Bepul demo buyurtma qilish</h2>
+<form id="bc-demo" class="card bc-form">
+<label data-ru="Ваше имя">Ismingiz</label>
+<input id="bc-name" class="bc-field" required maxlength="100" autocomplete="name">
+<label data-ru="Название компании">Korxona nomi</label>
+<input id="bc-company" class="bc-field" required maxlength="150">
+<label data-ru="Номер телефона">Telefon raqamingiz</label>
+<input id="bc-phone" class="bc-field" type="tel" required maxlength="30" autocomplete="tel">
+<label data-ru="Вид бизнеса">Biznes turi</label>
+<select id="bc-type" class="bc-field">
+<option data-ru="Магазин">Do‘kon</option>
+<option data-ru="Супермаркет">Supermarket</option>
+<option data-ru="Производство">Ishlab chiqarish</option>
+<option data-ru="Оптовая торговля">Ulgurji savdo</option>
+<option data-ru="Другое">Boshqa</option>
+</select>
+<label data-ru="Дополнительная информация">Qo‘shimcha ma’lumot</label>
+<textarea id="bc-note" class="bc-field" rows="3" maxlength="1000"></textarea>
+<p><small data-ru="Данные будут переданы через Telegram после вашего подтверждения.">Ma’lumotlar tasdiqlashingizdan keyin Telegram orqali yuboriladi.</small></p>
+<button type="submit" class="btn" data-ru="Отправить через Telegram">Telegram orqali yuborish</button>
+</form>
+</section>
+
+<a class="bc-float" href="https://t.me/ashurbek_xolmamatov">Telegram</a>
+<section id="faq">
+<h2>Ko'p beriladigan savollar</h2>
+<div class="bc-faq">
+
+<details>
+<summary>Dastur internetsiz ishlaydimi?</summary>
+<p>Asosiy mahalliy ERP funksiyalari internetsiz ishlaydi. Markaziy server sinxronizatsiyasi uchun tarmoq kerak.</p>
+</details>
+
+<details>
+<summary>Qaysi operatsion tizimga o'rnatiladi?</summary>
+<p>BusinessComfort ERP Windows kompyuterlari uchun ishlab chiqilgan.</p>
+</details>
+
+<details>
+<summary>Dasturni oldindan ko'rish mumkinmi?</summary>
+<p>Ha. Telegram yoki telefon orqali bepul demo taqdimotiga yoziling.</p>
+</details>
+
+<details>
+<summary>Ma'lumotlarim qanday himoyalanadi?</summary>
+<p>Foydalanuvchi rollari, parollar, audit va shifrlangan zaxira mexanizmlari mavjud.</p>
+</details>
+
+<details>
+<summary>Fiskal chek chiqarish mumkinmi?</summary>
+<p>Fiskal integratsiya hozircha mavjud emas.</p>
+</details>
+
+<details>
+<summary>Texnik xizmat narxga kiradimi?</summary>
+<p>O'rnatish, litsenziya muddati va texnik xizmat shartlari shartnomada belgilanadi.</p>
+</details>
+
+</div>
+</section>
+<footer>
+<strong>BusinessComfort ERP Solutions</strong>
+<p>© 2026 BusinessComfort</p>
+<small>Windows uchun ERP tizimi. Dastlabki pilot joriy etish kelishuv asosida. Fiskal integratsiya hozircha mavjud emas.</small>
+</footer>
+<script>
+const plan = document.getElementById("bc-plan");
+const qty = document.getElementById("bc-qty");
+
+function calculate(){
+ const n = Math.max(1,Math.min(100,Math.floor(Number(qty.value)||1)));
+ document.getElementById("bc-total").textContent =
+ (Number(plan.value)*n).toLocaleString("ru-RU")+" UZS";
+}
+
+plan.addEventListener("change",calculate);
+qty.addEventListener("input",calculate);
+
+document.getElementById("bc-demo").addEventListener("submit",function(e){
+ e.preventDefault();
+ const val=id=>document.getElementById(id).value;
+ const message=[
+ "BusinessComfort ERP — DEMO",
+ "Ism: "+val("bc-name"),
+ "Korxona: "+val("bc-company"),
+ "Telefon: "+val("bc-phone"),
+ "Biznes: "+val("bc-type"),
+ "Tarif: "+plan.options[plan.selectedIndex].text,
+ "Izoh: "+val("bc-note")
+ ].join("\n");
+ window.location.href="https://t.me/ashurbek_xolmamatov?text="+encodeURIComponent(message);
+});
+
+const translations={
+"Imkoniyatlar":"Возможности",
+"Tariflar":"Тарифы",
+"Aloqa":"Контакты",
+"Bepul demo olish":"Бесплатная демонстрация",
+"Tariflarni ko‘rish":"Посмотреть тарифы",
+"Biznesingiz uchun imkoniyatlar":"Возможности для вашего бизнеса",
+"O‘zingizga mos tarifni tanlang":"Выберите подходящий тариф",
+"Kimlar uchun?":"Для кого?",
+"Buyurtma":"Заказать",
+"Savdo va POS":"Продажи и POS",
+"Ombor":"Склад",
+"Moliya":"Финансы",
+"Buxgalteriya":"Бухгалтерия",
+"Ishlab chiqarish":"Производство",
+"Xodimlar":"Сотрудники",
+"AI yordamchi":"ИИ-помощник",
+"Ma’lumotlar himoyasi":"Защита данных",
+"Supermarketlar":"Супермаркеты",
+"Chakana do‘konlar":"Розничные магазины",
+"Ulgurji savdo":"Оптовая торговля",
+"Ishlab chiqarish korxonalari":"Производственные предприятия",
+"Biznesingizni avtomatlashtirishni boshlang":"Начните автоматизацию бизнеса",
+"Telegram orqali yozish":"Написать в Telegram"
+};
+
+document.querySelectorAll("a,h2,h3").forEach(el=>{
+ const t=el.textContent.trim();
+ if(translations[t]&&!el.dataset.ru)el.dataset.ru=translations[t];
+});
+
+document.querySelectorAll("[data-ru]").forEach(el=>{
+ el.dataset.uz=el.textContent;
+});
+
+const language=document.createElement("button");
+language.className="bc-lang";
+language.textContent="RU";
+document.querySelector("nav").appendChild(language);
+
+let ru=false;
+language.onclick=()=>{
+ ru=!ru;
+ document.documentElement.lang=ru?"ru":"uz";
+ language.textContent=ru?"UZ":"RU";
+ document.querySelectorAll("[data-ru]").forEach(el=>{
+ el.textContent=ru?el.dataset.ru:el.dataset.uz;
+ });
+};
+
+calculate();
+</script>
+<script>
+(function(){
+ const icons=["01","02","03","04","05","06","07","08"];
+
+ document.querySelectorAll("#features .card").forEach((card,i)=>{
+  const icon=document.createElement("div");
+  icon.className="bc-feature-icon";
+  icon.textContent=icons[i]||"+";
+  card.prepend(icon);
+ });
+
+ if("IntersectionObserver" in window &&
+ !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){
+     entry.target.classList.add("visible");
+     observer.unobserve(entry.target);
+    }
+   });
+  },{threshold:0.08});
+
+  document.querySelectorAll("section .card").forEach(el=>{
+   el.classList.add("bc-reveal");
+   observer.observe(el);
+  });
+ }
+})();
+</script>
+<script>
+document.addEventListener("submit", function(e) {
+    if(e.target.id !== "bc-demo") return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const val = id => document.getElementById(id)?.value || "";
+    const plan = document.getElementById("bc-plan");
+
+    const message = [
+        "BusinessComfort ERP - Demo arizasi",
+        "Ism: " + val("bc-name"),
+        "Korxona: " + val("bc-company"),
+        "Telefon: " + val("bc-phone"),
+        "Biznes: " + val("bc-type"),
+        "Tarif: " + (plan?.selectedOptions[0]?.text || ""),
+        "Izoh: " + val("bc-note")
+    ].join("\n");
+
+    alert("Telegram ochiladi. Xabarni yuborish tugmasini bosing.");
+
+    window.location.href =
+        "https://t.me/ashurbek_xolmamatov?text=" +
+        encodeURIComponent(message);
+}, true);
+</script>
+<style>
+.bc-public-contact {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 9999;
+    background: #229ED9;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-family: Arial,sans-serif;
+    font-weight: bold;
+    box-shadow: 0 8px 25px #0004;
+}
+</style>
+<a class="bc-public-contact"
+href="https://t.me/ashurbek_xolmamatov"
+target="_blank" rel="noopener noreferrer">Telegram</a></body>
+</html>
