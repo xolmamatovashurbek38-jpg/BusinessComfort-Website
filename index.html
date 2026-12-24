@@ -450,6 +450,8 @@ section h2{
 <div class="card"><h3>Ishlab chiqarish</h3><p data-ru="Сырьё, рецептуры и себестоимость производства.">Xomashyo, retseptura va ishlab chiqarish tannarxi.</p></div>
 <div class="card"><h3 data-ru="Сотрудники">Xodimlar</h3><p data-ru="Табель, зарплата, авансы и бонусы.">Davomat, ish haqi, avans va bonuslar.</p></div>
 <div class="card"><h3 data-ru="ИИ-помощник">AI yordamchi</h3><p data-ru="Расчёты и анализ данных.">Hisob-kitob va ma’lumotlarni tahlil qilish.</p></div>
+<div class="card"><h3 data-ru="Сроки оплаты долгов">Nasiya muddati</h3><p data-ru="Срок для каждого долга, список просроченных и готовый текст напоминания. От тарифа STANDARD.">Har bir nasiyaga muddat, kechikkanlar ro‘yxati va tayyor eslatma matni. STANDARD tarifidan boshlab.</p></div>
+<div class="card"><h3 data-ru="Отчёт в Telegram">Telegram hisobot</h3><p data-ru="Продажи, прибыль, касса и долги каждый день приходят владельцу в Telegram. От тарифа STANDARD.">Savdo, foyda, kassa va qarzlar har kuni egasining Telegram’iga keladi. STANDARD tarifidan boshlab.</p></div>
 <div class="card"><h3>Ma’lumotlar himoyasi</h3><p data-ru="Роли пользователей, аудит и зашифрованные резервные копии.">Foydalanuvchi rollari, audit va shifrlangan zaxira.</p></div>
 </div>
 </section>
@@ -471,7 +473,7 @@ section h2{
 <h3>STANDARD</h3>
 <div class="price">3 000 000</div><small data-ru="сум">so‘m</small><br>
 <small data-ru="Разовая оплата, 1 год обслуживания включён">Bir martalik to‘lov, 1 yil xizmat ichida</small>
-<p data-ru="Контроль продаж, финансов и задолженности.">Savdo, moliya va qarzdorlik nazorati.</p>
+<p data-ru="Продажи, финансы, сроки долгов и отчёт в Telegram.">Savdo, moliya, nasiya muddati va Telegram hisobot.</p>
 <p><strong data-ru="До 5 аккаунтов, включая директора">5 tagacha akkaunt, direktor bilan</strong></p>
 <a class="btn" href="https://t.me/ashurbek_xolmamatov?text=STANDARD%20tarifi%20kerak">Buyurtma</a>
 </div>
@@ -601,6 +603,11 @@ section h2{
 </details>
 
 <details>
+<summary data-ru="Как работает отчёт в Telegram?">Telegram hisobot qanday ishlaydi?</summary>
+<p data-ru="Вы создаёте своего бота в Telegram и подключаете его в программе. Каждый день в выбранное время приходят итоги: продажи, прибыль, расходы, касса, долги и заканчивающиеся товары. Имена и телефоны клиентов не отправляются. Программа должна быть открыта, а компьютер подключён к интернету. Если компьютер был выключен, последний пропущенный отчёт придёт при следующем запуске. Функция есть в тарифе STANDARD и выше.">Telegram'da o'z botingizni ochib, uni dasturga ulaysiz. Har kuni tanlagan vaqtingizda jami ko'rsatkichlar keladi: savdo, foyda, xarajat, kassa, qarzlar va kam qolgan tovarlar. Mijozlarning ismi va telefoni yuborilmaydi. Dastur ochiq va kompyuter internetga ulangan bo'lishi kerak. Kompyuter o'chiq bo'lsa, oxirgi o'tkazib yuborilgan hisobot keyingi ochilishda keladi. Bu funksiya STANDARD va undan yuqori tariflarda bor.</p>
+</details>
+
+<details>
 <summary data-ru="Сколько сотрудников могут работать в программе?">Dasturda nechta xodim ishlay oladi?</summary>
 <p data-ru="Число активных аккаунтов по тарифам: START — 3, STANDARD — 5, PRO — 10, BUSINESS — 20. Аккаунт директора тоже входит в это число. Если нужно больше, напишите нам. Если сотрудник ушёл, его аккаунт можно заблокировать и открыть новый. Все аккаунты работают на одном компьютере, у каждого свой логин и роль.">Faol akkauntlar soni tarifga qarab: START — 3, STANDARD — 5, PRO — 10, BUSINESS — 20. Direktor akkaunti ham shu songa kiradi. Ko'proq kerak bo'lsa, bizga yozing. Xodim ketsa, uning akkauntini bloklab, o'rniga yangisini ochish mumkin. Hamma akkaunt bitta kompyuterda ishlaydi, har birining o'z logini va roli bo'ladi.</p>
 </details>
@@ -694,7 +701,7 @@ calculate();
 </script>
 <script>
 (function(){
- const icons=["01","02","03","04","05","06","07","08"];
+ const icons=["01","02","03","04","05","06","07","08","09","10"];
 
  document.querySelectorAll("#features .card").forEach((card,i)=>{
   const icon=document.createElement("div");
